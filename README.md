@@ -1,95 +1,61 @@
-# Audio-summarizer-AI
+# Form Saathi
 
-A simple tool to generate concise summaries from audio (or audio-derived transcript) — turning spoken content into readable summaries quickly and automatically.
+A voice agent that helps people fill in forms by talking, in their own language.
 
-## What is this
+Many people in India can answer every question on a form but can't fill it in, because it is in English and full of
+office words. Form Saathi asks the questions aloud, one at a time, in Hindi, Gujarati, Indian English, Marathi, Tamil,
+Telugu or Bengali. At the end they have a PDF with their details in English and a list of the documents they still need.
 
-Audio-summarizer-AI processes audio (or text transcripts from audio) and produces human-readable summaries.  
-It’s ideal for converting long podcasts, lectures, interviews, or recordings into shorter, digestible summaries.  
+It covers income certificates, bank account opening and scholarship applications. The PDF is a sheet to copy from, not
+an official form, and nothing is submitted anywhere.
 
-##  Why this project exists
+## How it works
 
-- Listening to long-form audio (podcasts / lectures / interviews) is time-consuming.  
-- Text summaries help in quickly scanning content and retrieving key points.  
-- This project bridges the gap: from audio → transcript → summarized text — all with minimal manual effort.
+    microphone -> browser speech-to-text -> FastAPI -> Claude -> browser text-to-speech
+                                               |
+                                       validated form -> PDF
 
-##  Key Features
+- **One Claude call per turn.** Claude returns the sentence to say and the form changes together, which keeps replies quick.
+- **Code checks every value.** Dates, mobile numbers, PIN codes and amounts are validated in `backend/forms.py`. If one is
+  wrong it is not saved, and Claude is told why so that it can ask again.
+- **Nothing is final until the person says yes.** Any later change needs a new confirmation.
+- **Private numbers stay out of the conversation.** Aadhaar, PAN and bank numbers are typed, go only into the PDF, and are
+  not stored or sent to Claude. If someone says a 12-digit number aloud, it is removed before the text reaches Claude.
 
-- Accepts audio input (or transcript) and runs summarization.  
-- Supports both short and long inputs (depending on transcript length).  
-- Easy to use via a web-based (or simple CLI/web) interface.  
-- Quick setup and lightweight dependencies (Python backend + minimal frontend stack).  
+Speech recognition is done by the browser, which may send audio to its maker (Google or Microsoft). Names, addresses
+and the other form details are sent to Claude. Conversations are held in memory for up to about two hours, not in a database.
 
-## Working demo
-https://github.com/user-attachments/assets/a76d50b7-2a40-4b44-a605-e9cc910edae9
+## Run it
 
-##  Tech Stack
+You need Python 3.10+, Node 20+, Chrome or Edge, and a Claude API key from https://platform.claude.com.
 
-- **Backend:** Python, FastAPI. Fast Whisper for speech-to-text, Gemini api for chatbot
-- **Frontend:**  TypeScript + CSS — for user interface.  
+Backend (PowerShell):
 
-## API Endpoints
+    cd backend
+    python -m venv .venv
+    .venv\Scripts\pip install -r requirements.txt
+    copy .env.example .env        # then paste your key into .env
+    .venv\Scripts\python -m uvicorn main:app --port 8000
 
-### Upload Content
+Frontend, in a second terminal:
 
-#### POST /api/upload_audio — Upload Audio  
-Uploads an audio file and returns a transcript.
+    cd frontend\my-app
+    npm install
+    npm run dev
 
-**Example (cURL):**
-```bash
-curl -X POST "http://localhost:8000/api/upload_audio" \
-  -F "file=@your_audio_file.mp3"
-```
+Open http://localhost:3000 and allow the microphone.
 
----
+Phones only allow the microphone on `https://` pages, so to test on one, put an HTTPS tunnel in front of port 3000. Anyone with that
+link can use your API key's credit, so close the tunnel afterwards.
 
-### Gemini
+## Add a form
 
-#### POST /api/summarize — Summarize  
-Generates a summary from the transcript.
+Add an entry to `backend/forms.json`. The conversation, screen and PDF are all built from it.
 
-**Example (cURL):**
-```bash
-curl -X POST "http://localhost:8000/api/summarize" \
-  -H "Content-Type: application/json" \
-  -d '{"transcript": "your text here"}'
-```
+## Tests
 
-#### POST /api/ask_question — Ask Question  
-Ask contextual questions based on the transcript.
+    cd backend
+    .venv\Scripts\pip install -r requirements-dev.txt
+    .venv\Scripts\python -m pytest
 
-**Example (cURL):**
-```bash
-curl -X POST "http://localhost:8000/api/ask_question" \
-  -H "Content-Type: application/json" \
-  -d '{"question": "your question"}'
-```
-
-## Installation
-
-1. Clone the repository  
-```bash
-git clone https://github.com/JeetVasani/Audio-summarizer-AI.git  
-cd Audio-summarizer-AI
-```
-2. Install dependencies
-  ```bash
-pip install -r requirements.txt
-```
-
-3.Configure API key in env
-```bash
-Change 
-GEMINI_API_KEY=your_key_here
-To your API key
-```
-
-4. Run the backend
-```bash
-uvicorn main:app --reload
-```
-
-5.Run the frontend
-```bash  
-npm run dev
-```
+The tests use scripted replies, so they need no API key.

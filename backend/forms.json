@@ -1,0 +1,93 @@
+{
+  "income_certificate": {
+    "title": "Income certificate",
+    "title_hi": "आय प्रमाण पत्र",
+    "title_gu": "આવકનો દાખલો",
+    "fields": [
+      {"id": "full_name", "label": "Applicant's full name", "type": "name", "required": true},
+      {"id": "father_husband_name", "label": "Father's / husband's name", "type": "name", "required": true},
+      {"id": "date_of_birth", "label": "Date of birth", "type": "date", "required": true},
+      {"id": "mobile", "label": "Mobile number", "type": "mobile", "required": true},
+      {"id": "address", "label": "House, street and village / area", "type": "text", "required": true},
+      {"id": "taluka", "label": "Taluka / tehsil", "type": "text", "required": true},
+      {"id": "district", "label": "District", "type": "text", "required": true},
+      {"id": "state", "label": "State", "type": "text", "required": true},
+      {"id": "pincode", "label": "PIN code", "type": "pincode", "required": true},
+      {"id": "occupation", "label": "Occupation", "type": "text", "required": true},
+      {"id": "annual_income", "label": "Total yearly family income (Rs)", "type": "money", "required": true},
+      {"id": "family_members", "label": "Number of family members", "type": "count", "required": true},
+      {"id": "purpose", "label": "What the certificate is needed for", "type": "text", "required": true}
+    ],
+    "private_fields": [{"id": "aadhaar", "label": "Aadhaar number", "type": "aadhaar"}],
+    "documents": [
+      {"id": "identity", "label": "Identity proof (such as Aadhaar or voter ID)"},
+      {"id": "address_proof", "label": "Address proof (such as ration card or electricity bill)"},
+      {"id": "income_proof", "label": "Income proof (such as salary slip or self-declaration)"},
+      {"id": "photo", "label": "Passport-size photo"}
+    ]
+  },
+  "bank_account": {
+    "title": "Bank account opening",
+    "title_hi": "बैंक खाता खोलना",
+    "title_gu": "બેંક ખાતું ખોલાવવું",
+    "fields": [
+      {"id": "full_name", "label": "Full name", "type": "name", "required": true},
+      {"id": "father_spouse_name", "label": "Father's / spouse's name", "type": "name", "required": true},
+      {"id": "mother_name", "label": "Mother's name", "type": "name", "required": true},
+      {"id": "date_of_birth", "label": "Date of birth", "type": "date", "required": true},
+      {"id": "gender", "label": "Gender", "type": "choice", "options": ["Female", "Male", "Other"], "required": true},
+      {"id": "mobile", "label": "Mobile number", "type": "mobile", "required": true},
+      {"id": "address", "label": "Full address", "type": "text", "required": true},
+      {"id": "city", "label": "City / village", "type": "text", "required": true},
+      {"id": "state", "label": "State", "type": "text", "required": true},
+      {"id": "pincode", "label": "PIN code", "type": "pincode", "required": true},
+      {"id": "occupation", "label": "Occupation", "type": "text", "required": true},
+      {"id": "annual_income", "label": "Yearly income (Rs)", "type": "money", "required": true},
+      {"id": "account_type", "label": "Account type", "type": "choice", "options": ["Savings", "Current"], "required": true},
+      {"id": "nominee_name", "label": "Nominee's name", "type": "name", "required": false},
+      {"id": "nominee_relation", "label": "Nominee's relationship to applicant", "type": "text", "required": false}
+    ],
+    "private_fields": [
+      {"id": "aadhaar", "label": "Aadhaar number", "type": "aadhaar"},
+      {"id": "pan", "label": "PAN", "type": "pan"}
+    ],
+    "documents": [
+      {"id": "identity", "label": "Identity proof (such as Aadhaar or voter ID)"},
+      {"id": "address_proof", "label": "Address proof"},
+      {"id": "pan", "label": "PAN card, or Form 60 if there is no PAN"},
+      {"id": "photo", "label": "Passport-size photos"}
+    ]
+  },
+  "scholarship": {
+    "title": "Scholarship application",
+    "title_hi": "छात्रवृत्ति आवेदन",
+    "title_gu": "શિષ્યવૃત્તિ અરજી",
+    "fields": [
+      {"id": "student_name", "label": "Student's full name", "type": "name", "required": true},
+      {"id": "parent_name", "label": "Parent's / guardian's name", "type": "name", "required": true},
+      {"id": "date_of_birth", "label": "Student's date of birth", "type": "date", "required": true},
+      {"id": "gender", "label": "Gender", "type": "choice", "options": ["Female", "Male", "Other"], "required": true},
+      {"id": "category", "label": "Category", "type": "choice", "options": ["General", "OBC", "SC", "ST", "EWS", "Other"], "required": true},
+      {"id": "mobile", "label": "Mobile number", "type": "mobile", "required": true},
+      {"id": "address", "label": "Full address with district and state", "type": "text", "required": true},
+      {"id": "pincode", "label": "PIN code", "type": "pincode", "required": true},
+      {"id": "institution", "label": "School / college name", "type": "text", "required": true},
+      {"id": "course", "label": "Class or course, and year", "type": "text", "required": true},
+      {"id": "last_result", "label": "Last exam marks or percentage", "type": "text", "required": true},
+      {"id": "family_income", "label": "Yearly family income (Rs)", "type": "money", "required": true}
+    ],
+    "private_fields": [
+      {"id": "aadhaar", "label": "Aadhaar number", "type": "aadhaar"},
+      {"id": "bank_account", "label": "Bank account number", "type": "account"},
+      {"id": "ifsc", "label": "Bank IFSC code", "type": "ifsc"}
+    ],
+    "documents": [
+      {"id": "identity", "label": "Student's identity proof"},
+      {"id": "marksheet", "label": "Last exam marksheet"},
+      {"id": "income_certificate", "label": "Family income certificate"},
+      {"id": "caste_certificate", "label": "Caste certificate, if applying under a reserved category"},
+      {"id": "bank_passbook", "label": "Bank passbook copy"},
+      {"id": "photo", "label": "Passport-size photo"}
+    ]
+  }
+}
